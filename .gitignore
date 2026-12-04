@@ -9,6 +9,7 @@ dist/
 dist-electron/
 release/
 release-*/
+docs/apps/
 *.tsbuildinfo
 
 # Local secrets & environment files

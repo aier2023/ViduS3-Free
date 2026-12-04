@@ -3,8 +3,11 @@
 > 开源免费的 **Vidu S3 实时数字人直播导播台**（Desktop 桌面端 · BYOK 自有密钥直连版）
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![Release](https://img.shields.io/github/v/release/aier2023/ViduS3-Free?label=Download)](https://github.com/aier2023/ViduS3-Free/releases/latest)
 [![Node.js](https://img.shields.io/badge/Node.js-%3E%3D20.0.0-brightgreen.svg)](https://nodejs.org/)
 [![Electron](https://img.shields.io/badge/Electron-34-47848F.svg)](https://www.electronjs.org/)
+
+> **Windows 桌面安装包直接下载**：前往 [**GitHub Releases**](https://github.com/aier2023/ViduS3-Free/releases/latest) 下载 `Vidu-S3-Studio-1.0.0-Setup.exe`，双击安装即可使用，无需配置 Node.js 开发环境。
 
 **Vidu S3 Studio Free** 是一款基于 Electron + React + TypeScript 构建的纯本地开源数字人直播工作台。  
 软件**不包含任何私有后端、账号体系、会员收费或中转服务器**——你在前端界面填入自己的官方 Vidu API Key 后，客户端会使用系统级安全存储（Electron `safeStorage`）将其加密保存在本机，并直接与 Vidu 官方接口通信。
