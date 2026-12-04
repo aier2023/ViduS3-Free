@@ -1,0 +1,95 @@
+{
+  "name": "@vidus3/desktop",
+  "productName": "Vidu S3 Studio Free",
+  "version": "1.0.0",
+  "license": "MIT",
+  "description": "Vidu S3 Studio Free - 开源免费的 Vidu S3 实时数字人直播导播台（BYOK 自有密钥直连版）",
+  "author": "aier2023",
+  "private": true,
+  "type": "module",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "start": "electron .",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "build:web": "vite build",
+    "build": "npm run build:web && npm run build:electron",
+    "dist:win": "npm run build && electron-builder --win",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.electron.json --noEmit"
+  },
+  "build": {
+    "appId": "com.aier2023.vidus3free",
+    "productName": "Vidu S3 Studio Free",
+    "executableName": "ViduS3Free",
+    "copyright": "Copyright © 2026 aier2023 (MIT License)",
+    "electronVersion": "34.5.8",
+    "electronDist": "../../node_modules/electron/dist",
+    "asar": true,
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "dist-electron/**/*",
+      "build/icon.ico",
+      "build/icon.png",
+      "package.json"
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Vidu S3 Studio Free",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "artifactName": "Vidu-S3-Free-${version}-Setup.exe"
+    },
+    "portable": {
+      "artifactName": "Vidu-S3-Free-${version}-Portable.exe",
+      "unpackDirName": "ViduS3Free",
+      "unicode": true
+    }
+  },
+  "dependencies": {
+    "@vidus3/interaction-engine": "0.1.0",
+    "@vidus3/vidu-sdk": "0.1.0",
+    "obs-websocket-js": "^5.0.8",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^34.0.0",
+    "electron-builder": "^26.18.0",
+    "typescript": "^5.7.3",
+    "vite": "^6.1.0"
+  }
+}
